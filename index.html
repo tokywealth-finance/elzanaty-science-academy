@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Elzanaty Science Academy — Where Curiosity Becomes Mastery</title>
+<meta name="description" content="Elzanaty Science Academy with Ms. Shorouk Elzanaty — Science tuition for 4th Primary through 3rd Preparatory. Simplified explanations, continuous follow-up, and a strong scientific foundation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void:#070a1a;
+    --bg-deep:#0d1230;
+    --bg-surface:#141a3c;
+    --bg-surface-2:#181f47;
+    --violet:#6b3fa0;
+    --violet-2:#8b5fbf;
+    --violet-glow:rgba(139,95,191,0.35);
+    --gold:#d4a24c;
+    --gold-soft:#f0c878;
+    --gold-glow:rgba(212,162,76,0.35);
+    --text-hi:#f1f2fb;
+    --text-mid:#aab0d6;
+    --text-low:#6d739c;
+    --border:rgba(212,162,76,0.16);
+    --border-soft:rgba(255,255,255,0.08);
+    --glass:rgba(20,26,60,0.55);
+    --radius:20px;
+    --ease:cubic-bezier(.16,.84,.44,1);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{
+    background:var(--bg-void);
+    color:var(--text-hi);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  button{ font:inherit; border:none; background:none; cursor:pointer; color:inherit; }
+  section{ position:relative; }
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    display:inline-flex;
+    align-items:center;
+    gap:.6em;
+    margin-bottom:1.1rem;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;
+    height:1px;
+    background:var(--gold);
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-.01em;
+    color:var(--text-hi);
+  }
+
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin-inline:auto;
+    padding-inline:1.5rem;
+  }
+  @media(min-width:768px){ .container{ padding-inline:2.5rem; } }
+
+  /* ---------- background texture layers ---------- */
+  .formula-field{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .formula-field span{
+    position:absolute;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    color:var(--gold);
+    opacity:.05;
+    white-space:nowrap;
+    user-select:none;
+  }
+
+  .particle{
+    position:absolute;
+    width:5px; height:5px;
+    border-radius:50%;
+    background:var(--gold-soft);
+    opacity:.35;
+    filter:blur(.5px);
+    animation:drift 9s ease-in-out infinite;
+  }
+  .particle.violet{ background:var(--violet-2); }
+  @keyframes drift{
+    0%,100%{ transform:translateY(0) translateX(0); opacity:.15; }
+    50%{ transform:translateY(-18px) translateX(6px); opacity:.55; }
+  }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:.9rem 1.25rem;
+    display:flex; align-items:center; justify-content:space-between;
+    background:rgba(7,10,26,0.55);
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .brand{ display:flex; align-items:center; gap:.6rem; }
+  .brand-mark{ width:30px; height:30px; flex-shrink:0; }
+  .brand-name{
+    font-family:'Fraunces',serif;
+    font-size:1rem;
+    font-weight:600;
+    letter-spacing:-.01em;
+    line-height:1.15;
+  }
+  .brand-name small{
+    display:block;
+    font-family:'Space Mono',monospace;
+    font-size:.6rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--text-low);
+    font-weight:400;
+  }
+  .header-cta{
+    display:inline-flex; align-items:center; gap:.5rem;
+    padding:.6rem 1.1rem;
+    border-radius:999px;
+    background:linear-gradient(135deg,var(--gold),#b8843a);
+    color:#1a1305;
+    font-size:.82rem;
+    font-weight:600;
+    white-space:nowrap;
+    box-shadow:0 4px 20px var(--gold-glow);
+    transition:transform .25s var(--ease);
+  }
+  .header-cta:hover{ transform:translateY(-2px); }
+  .header-cta svg{ width:15px; height:15px; }
+  .header-cta .full-label{ display:none; }
+  @media(min-width:520px){ .header-cta .full-label{ display:inline; } .header-cta .short-label{ display:none; } }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+    padding:1rem 1.9rem;
+    border-radius:999px;
+    font-weight:600;
+    font-size:.95rem;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+    width:100%;
+  }
+  @media(min-width:520px){ .btn{ width:auto; } }
+  .btn svg{ width:18px; height:18px; flex-shrink:0; }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--gold-soft),var(--gold) 60%,#a97b34);
+    color:#1a1305;
+    box-shadow:0 8px 30px var(--gold-glow);
+    animation:pulse-glow 3.2s ease-in-out infinite;
+  }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 12px 38px var(--gold-glow); }
+  @keyframes pulse-glow{
+    0%,100%{ box-shadow:0 8px 30px var(--gold-glow); }
+    50%{ box-shadow:0 8px 42px rgba(212,162,76,0.55); }
+  }
+  .btn-outline{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--text-hi);
+  }
+  .btn-outline:hover{ border-color:var(--gold); background:rgba(212,162,76,0.06); }
+
+  /* ---------- glass card ---------- */
+  .glass{
+    background:var(--glass);
+    border:1px solid var(--border-soft);
+    border-radius:var(--radius);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  [data-reveal]{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s var(--ease), transform .8s var(--ease);
+    transition-delay:var(--d,0ms);
+  }
+  [data-reveal].in-view{ opacity:1; transform:translateY(0); }
+  @media(prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    [data-reveal]{ opacity:1; transform:none; transition:none; }
+    .btn-primary{ animation:none; }
+    .particle,.orbit,.helix-wrap{ animation:none !important; }
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    min-height:100svh;
+    display:flex; align-items:center;
+    padding-top:5.5rem;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(139,95,191,0.28), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 85% 90%, rgba(212,162,76,0.10), transparent 60%),
+      linear-gradient(180deg,var(--bg-void),var(--bg-deep) 60%,var(--bg-void));
+    overflow:hidden;
+  }
+  .hero-inner{ position:relative; z-index:2; text-align:center; padding-bottom:3rem; }
+  .orbit-wrap{
+    position:absolute; top:50%; left:50%;
+    width:min(720px,150vw); height:min(720px,150vw);
+    transform:translate(-50%,-50%);
+    z-index:1; opacity:.9; pointer-events:none;
+  }
+  .orbit{ transform-origin:50% 50%; animation:spin linear infinite; }
+  .orbit.o1{ animation-duration:26s; }
+  .orbit.o2{ animation-duration:19s; animation-direction:reverse; }
+  .orbit.o3{ animation-duration:34s; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .nucleus{ animation:nucleus-pulse 2.6s ease-in-out infinite; transform-origin:50% 50%; }
+  @keyframes nucleus-pulse{ 0%,100%{ opacity:.75; } 50%{ opacity:1; } }
+
+  .hero h1{
+    font-size:clamp(2.2rem,7vw,4.4rem);
+    line-height:1.05;
+    max-width:16ch;
+    margin-inline:auto;
+  }
+  .hero h1 em{ color:var(--gold-soft); font-style:italic; font-weight:500; }
+  .hero-sub{
+    max-width:46ch;
+    margin:1.4rem auto 2.2rem;
+    color:var(--text-mid);
+    font-size:clamp(1rem,2.4vw,1.15rem);
+  }
+  .hero-actions{ display:flex; flex-direction:column; gap:.9rem; align-items:center; max-width:340px; margin-inline:auto; }
+  @media(min-width:520px){ .hero-actions{ flex-direction:row; max-width:none; justify-content:center; } }
+  .hero-note{
+    margin-top:1.6rem;
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--text-low);
+  }
+  .scroll-cue{
+    position:absolute; bottom:1.6rem; left:50%; transform:translateX(-50%);
+    width:22px; height:36px; border:1.5px solid var(--border);
+    border-radius:12px; z-index:2;
+  }
+  .scroll-cue::before{
+    content:''; position:absolute; top:6px; left:50%; width:3px; height:7px;
+    background:var(--gold); border-radius:2px; transform:translateX(-50%);
+    animation:scroll-dot 1.8s ease-in-out infinite;
+  }
+  @keyframes scroll-dot{ 0%{ opacity:1; top:6px; } 100%{ opacity:0; top:18px; } }
+
+  /* ================= TRUST STRIP ================= */
+  .trust{ padding:3.2rem 0; background:var(--bg-deep); border-block:1px solid var(--border-soft); }
+  .trust-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:.9rem;
+  }
+  @media(min-width:768px){ .trust-grid{ grid-template-columns:repeat(4,1fr); gap:1.1rem; } }
+  .trust-card{ padding:1.4rem 1.1rem; text-align:center; }
+  .trust-num{
+    font-family:'Fraunces',serif; font-weight:600; font-size:clamp(1.6rem,4vw,2.2rem);
+    color:var(--gold-soft);
+  }
+  .trust-label{
+    font-family:'Space Mono',monospace; font-size:.66rem; letter-spacing:.09em;
+    text-transform:uppercase; color:var(--text-low); margin-top:.4rem;
+  }
+
+  /* ================= SECTION SHELL ================= */
+  .section{ padding:5.5rem 0; }
+  .section-head{ max-width:640px; margin-bottom:3rem; }
+  .section-head.center{ margin-inline:auto; text-align:center; }
+  .section-head h2{ font-size:clamp(1.7rem,4vw,2.5rem); line-height:1.15; }
+  .section-head p{ color:var(--text-mid); margin-top:1rem; font-size:1.02rem; }
+
+  /* ================= ABOUT ================= */
+  .about{ background:var(--bg-void); }
+  .about-grid{ display:grid; gap:2.6rem; align-items:center; }
+  @media(min-width:900px){ .about-grid{ grid-template-columns:.85fr 1.15fr; gap:4rem; } }
+  .portrait-frame{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:26px;
+    background:linear-gradient(150deg,var(--bg-surface-2),var(--bg-deep));
+    border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    max-width:340px;
+    margin-inline:auto;
+  }
+  .portrait-frame .initials{
+    font-family:'Fraunces',serif; font-size:5rem; font-weight:500;
+    color:var(--violet-2); opacity:.5;
+  }
+  .about-quote{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:400;
+    font-size:clamp(1.25rem,2.6vw,1.6rem); line-height:1.45; color:var(--text-hi);
+    border-left:2px solid var(--gold); padding-left:1.4rem; margin:1.6rem 0;
+  }
+  .about-body p{ color:var(--text-mid); margin-bottom:1rem; }
+
+  /* ================= GRADES ================= */
+  .grades{ background:var(--bg-deep); }
+  .grade-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; }
+  @media(min-width:640px){ .grade-grid{ grid-template-columns:repeat(3,1fr); } }
+  .grade-card{
+    padding:1.7rem 1.2rem; text-align:center;
+    transition:border-color .3s var(--ease), transform .3s var(--ease);
+  }
+  .grade-card:hover{ transform:translateY(-4px); border-color:var(--gold); }
+  .grade-icon{ width:34px; height:34px; margin-inline:auto 1rem; color:var(--gold-soft); }
+  .grade-card h3{ font-size:1rem; font-weight:600; }
+  .grade-card span{
+    display:block; margin-top:.3rem;
+    font-family:'Space Mono',monospace; font-size:.68rem; color:var(--text-low);
+    letter-spacing:.06em; text-transform:uppercase;
+  }
+
+  /* ================= WHY ================= */
+  .why{ background:var(--bg-void); }
+  .why-grid{ display:grid; gap:1.1rem; }
+  @media(min-width:700px){ .why-grid{ grid-template-columns:repeat(2,1fr); } }
+  .why-card{ padding:2rem; }
+  .why-icon{ width:38px; height:38px; color:var(--violet-2); margin-bottom:1.2rem; }
+  .why-card h3{ font-size:1.15rem; margin-bottom:.6rem; font-weight:600; }
+  .why-card p{ color:var(--text-mid); font-size:.94rem; }
+
+  /* ================= PROGRAM TIMELINE ================= */
+  .program{ background:var(--bg-deep); }
+  .timeline{ position:relative; }
+  .timeline::before{
+    content:''; position:absolute; left:19px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(var(--gold),var(--violet-2));
+  }
+  @media(min-width:900px){ .timeline::before{ left:50%; } }
+  .t-item{ position:relative; padding-left:3.2rem; margin-bottom:2.4rem; }
+  .t-item:last-child{ margin-bottom:0; }
+  .t-dot{
+    position:absolute; left:11px; top:2px; width:17px; height:17px; border-radius:50%;
+    background:var(--bg-void); border:2px solid var(--gold);
+  }
+  .t-num{
+    font-family:'Space Mono',monospace; font-size:.7rem; color:var(--gold-soft);
+    letter-spacing:.1em; margin-bottom:.35rem; display:block;
+  }
+  .t-item h3{ font-size:1.15rem; margin-bottom:.5rem; }
+  .t-item p{ color:var(--text-mid); font-size:.94rem; max-width:52ch; }
+  @media(min-width:900px){
+    .t-item{ width:calc(50% - 2.6rem); padding-left:2.6rem; }
+    .t-item:nth-child(odd){ margin-left:0; text-align:right; padding-left:0; padding-right:2.6rem; }
+    .t-item:nth-child(odd) .t-dot{ left:auto; right:-2.9rem; }
+    .t-item:nth-child(even){ margin-left:calc(50% + 2.6rem); }
+    .t-item:nth-child(even) .t-dot{ left:-2.9rem; }
+  }
+
+  /* ================= TESTIMONIALS ================= */
+  .testimonials{ background:var(--bg-void); }
+  .tm-scroll{
+    display:flex; gap:1.1rem; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding-bottom:.5rem; margin:0 -1.5rem; padding-inline:1.5rem;
+    -webkit-overflow-scrolling:touch;
+  }
+  .tm-scroll::-webkit-scrollbar{ display:none; }
+  @media(min-width:900px){ .tm-scroll{ display:grid; grid-template-columns:repeat(3,1fr); overflow:visible; margin:0; padding-inline:0; } }
+  .tm-card{
+    min-width:82%; scroll-snap-align:start; padding:1.9rem; display:flex; flex-direction:column;
+  }
+  @media(min-width:640px){ .tm-card{ min-width:60%; } }
+  @media(min-width:900px){ .tm-card{ min-width:0; } }
+  .stars{ display:flex; gap:.2rem; margin-bottom:1rem; color:var(--gold); }
+  .stars svg{ width:15px; height:15px; }
+  .tm-card p{ color:var(--text-mid); font-size:.96rem; flex:1; }
+  .tm-who{ margin-top:1.3rem; font-family:'Space Mono',monospace; font-size:.72rem; color:var(--text-low); letter-spacing:.04em; }
+  .tm-who strong{ color:var(--text-hi); font-family:'Inter',sans-serif; font-weight:600; display:block; font-size:.86rem; margin-bottom:.15rem; }
+
+  /* ================= URGENCY ================= */
+  .urgency{ background:var(--bg-deep); }
+  .urgency-box{
+    position:relative; padding:3rem 1.6rem; text-align:center; overflow:hidden;
+    border:1px solid var(--gold); border-radius:28px;
+    background:radial-gradient(ellipse at 50% 0%,rgba(212,162,76,0.14),transparent 70%),var(--bg-surface);
+  }
+  .urgency-box h2{ font-size:clamp(1.5rem,3.6vw,2rem); max-width:24ch; margin-inline:auto; }
+  .urgency-box p{ color:var(--text-mid); max-width:44ch; margin:1rem auto 1.8rem; }
+  .helix-wrap{ position:absolute; top:-10%; right:-4%; width:120px; opacity:.18; animation:helix-float 7s ease-in-out infinite; }
+  @media(min-width:768px){ .helix-wrap{ width:170px; } }
+  @keyframes helix-float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-14px); } }
+
+  /* ================= FINAL CTA ================= */
+  .final-cta{
+    padding:6rem 0;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(139,95,191,0.3), transparent 65%),
+      linear-gradient(180deg,var(--bg-void),var(--bg-deep));
+  }
+  .final-cta h2{ font-size:clamp(1.9rem,5vw,3.1rem); max-width:18ch; margin-inline:auto; }
+  .final-cta .hero-sub{ margin-bottom:2.4rem; }
+  .phone-line{
+    margin-top:1.6rem; font-family:'Space Mono',monospace; font-size:.95rem; color:var(--text-mid);
+    letter-spacing:.03em;
+  }
+  .phone-line a{ color:var(--gold-soft); border-bottom:1px dotted var(--gold); }
+
+  /* ================= FOOTER ================= */
+  footer{ padding:3rem 0 2rem; text-align:center; background:var(--bg-void); border-top:1px solid var(--border-soft); }
+  .footer-brand{ font-family:'Fraunces',serif; font-size:1.1rem; font-weight:600; margin-bottom:.4rem; }
+  .footer-tag{ color:var(--text-low); font-size:.85rem; margin-bottom:1.4rem; }
+  .footer-links{ display:flex; justify-content:center; gap:1.4rem; margin-bottom:1.8rem; }
+  .footer-links a{ color:var(--text-mid); font-size:.85rem; transition:color .2s; }
+  .footer-links a:hover{ color:var(--gold-soft); }
+  .credit{ font-family:'Space Mono',monospace; font-size:.68rem; color:var(--text-low); letter-spacing:.04em; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="2.6" fill="#f0c878"/>
+      <ellipse cx="20" cy="20" rx="17" ry="7" stroke="#d4a24c" stroke-width="1.2" transform="rotate(0 20 20)"/>
+      <ellipse cx="20" cy="20" rx="17" ry="7" stroke="#8b5fbf" stroke-width="1.2" transform="rotate(60 20 20)"/>
+      <ellipse cx="20" cy="20" rx="17" ry="7" stroke="#6b3fa0" stroke-width="1.2" transform="rotate(120 20 20)"/>
+    </svg>
+    <span class="brand-name">Elzanaty Science<small>Academy · Ms. Shorouk Elzanaty</small></span>
+  </div>
+  <a class="header-cta" href="https://wa.me/201013100806" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.13c-.24.68-1.4 1.32-1.94 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.15-4.88-4.34-.14-.19-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.29.36-.42.48-.14.13-.28.28-.12.55.16.28.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.21 1.36.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.19-.28.37-.23.62-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+    <span class="full-label">Book on WhatsApp</span>
+    <span class="short-label">Book</span>
+  </a>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="orbit-wrap" aria-hidden="true">
+    <svg viewBox="0 0 400 400" width="100%" height="100%">
+      <g class="orbit o1"><ellipse cx="200" cy="200" rx="180" ry="70" fill="none" stroke="#d4a24c" stroke-width="1" opacity=".35"/><circle cx="380" cy="200" r="4" fill="#f0c878"/></g>
+      <g class="orbit o2"><ellipse cx="200" cy="200" rx="180" ry="70" fill="none" stroke="#8b5fbf" stroke-width="1" opacity=".3" transform="rotate(60 200 200)"/><circle cx="380" cy="200" r="4" fill="#8b5fbf" transform="rotate(60 200 200)"/></g>
+      <g class="orbit o3"><ellipse cx="200" cy="200" rx="180" ry="70" fill="none" stroke="#6b3fa0" stroke-width="1" opacity=".25" transform="rotate(120 200 200)"/><circle cx="380" cy="200" r="4" fill="#6b3fa0" transform="rotate(120 200 200)"/></g>
+      <circle class="nucleus" cx="200" cy="200" r="7" fill="#f0c878"/>
+    </svg>
+  </div>
+
+  <div class="formula-field" aria-hidden="true">
+    <span style="top:14%;left:6%;font-size:2.4rem;transform:rotate(-8deg);">E = mc²</span>
+    <span style="top:68%;left:8%;font-size:1.8rem;transform:rotate(6deg);">H₂O</span>
+    <span style="top:22%;right:6%;font-size:2rem;transform:rotate(5deg);">F = ma</span>
+    <span style="top:74%;right:10%;font-size:1.6rem;transform:rotate(-4deg);">DNA → RNA</span>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="eyebrow" style="justify-content:center;">Science Tuition · 4th Primary – 3rd Preparatory</div>
+    <h1 data-reveal>Where Curiosity Becomes <em>Scientific Mastery</em></h1>
+    <p class="hero-sub" data-reveal style="--d:120ms">
+      A structured, closely followed science programme built by Ms. Shorouk Elzanaty — designed to turn confusing textbook chapters into ideas your child actually understands and remembers.
+    </p>
+    <div class="hero-actions" data-reveal style="--d:220ms">
+      <a class="btn btn-primary" href="https://wa.me/201013100806" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.13c-.24.68-1.4 1.32-1.94 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.15-4.88-4.34-.14-.19-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.29.36-.42.48-.14.13-.28.28-.12.55.16.28.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.21 1.36.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.19-.28.37-.23.62-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+        Book Your Seat on WhatsApp
+      </a>
+      <a class="btn btn-outline" href="tel:+201013100806">Call Directly</a>
+    </div>
+    <div class="hero-note" data-reveal style="--d:320ms">Groups form on a first-booked basis · Seats per group are limited</div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="trust">
+  <div class="container trust-grid">
+    <div class="trust-card glass" data-reveal>
+      <div class="trust-num">6</div>
+      <div class="trust-label">Grade Levels Covered</div>
+    </div>
+    <div class="trust-card glass" data-reveal style="--d:80ms">
+      <div class="trust-num">100%</div>
+      <div class="trust-label">Curriculum Aligned</div>
+    </div>
+    <div class="trust-card glass" data-reveal style="--d:160ms">
+      <div class="trust-num">1:1</div>
+      <div class="trust-label">Progress Follow-Up</div>
+    </div>
+    <div class="trust-card glass" data-reveal style="--d:240ms">
+      <div class="trust-num">Year</div>
+      <div class="trust-label">Round Revision Plan</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div data-reveal>
+      <div class="portrait-frame">
+        <span class="initials">SE</span>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow" data-reveal>The Teacher</div>
+      <h2 data-reveal style="--d:80ms">Ms. Shorouk Elzanaty</h2>
+      <p class="about-quote" data-reveal style="--d:160ms">
+        "Science stops feeling hard the moment it stops feeling abstract. My job is to make every idea click before we move to the next one."
+      </p>
+      <div class="about-body" data-reveal style="--d:220ms">
+        <p>Ms. Shorouk built the Elzanaty Science Academy around one belief: students don't fall behind because science is difficult — they fall behind because concepts are rushed before they're understood.</p>
+        <p>Every group is taught with a simplified, step-by-step method, followed by structured practice and honest, regular feedback to parents on where each student truly stands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRADES ============ -->
+<section class="section grades" id="grades">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <div class="eyebrow" style="justify-content:center;">Programme Coverage</div>
+      <h2>From First Foundations to Exam Confidence</h2>
+      <p>One consistent teaching method, adapted to what each stage of school actually demands.</p>
+    </div>
+    <div class="grade-grid">
+      <div class="grade-card glass" data-reveal>
+        <svg class="grade-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        <h3>4th Primary</h3><span>Foundations</span>
+      </div>
+      <div class="grade-card glass" data-reveal style="--d:60ms">
+        <svg class="grade-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        <h3>5th Primary</h3><span>Foundations</span>
+      </div>
+      <div class="grade-card glass" data-reveal style="--d:120ms">
+        <svg class="grade-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        <h3>6th Primary</h3><span>Foundations</span>
+      </div>
+      <div class="grade-card glass" data-reveal style="--d:60ms">
+        <svg class="grade-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+        <h3>1st Preparatory</h3><span>Core Concepts</span>
+      </div>
+      <div class="grade-card glass" data-reveal style="--d:120ms">
+        <svg class="grade-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+        <h3>2nd Preparatory</h3><span>Core Concepts</span>
+      </div>
+      <div class="grade-card glass" data-reveal style="--d:180ms">
+        <svg class="grade-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+        <h3>3rd Preparatory</h3><span>Exam Mastery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="section why" id="why">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Why Parents Choose This Academy</div>
+      <h2>A Method Built Around Real Understanding</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card glass" data-reveal>
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v9l6 3"/></svg>
+        <h3>Simplified Explanations</h3>
+        <p>Every concept is broken down until it's genuinely clear — no rushing through chapters just to finish the syllabus.</p>
+      </div>
+      <div class="why-card glass" data-reveal style="--d:80ms">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 19V5M4 5l6 6-6 6M20 19V5M20 5l-6 6 6 6"/></svg>
+        <h3>Continuous Follow-Up</h3>
+        <p>Parents are kept informed of real progress, not vague updates — so you always know exactly where your child stands.</p>
+      </div>
+      <div class="why-card glass" data-reveal style="--d:160ms">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
+        <h3>Structured Revisions</h3>
+        <p>Consistent practice and review cycles run all year, so exam season never feels like a last-minute scramble.</p>
+      </div>
+      <div class="why-card glass" data-reveal style="--d:240ms">
+        <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+        <h3>Strong Foundation</h3>
+        <p>Beyond grades, students build genuine scientific thinking and problem-solving skills that carry into every year ahead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAM TIMELINE ============ -->
+<section class="section program" id="program">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <div class="eyebrow" style="justify-content:center;">How the Year Is Structured</div>
+      <h2>A Clear Path, Term by Term</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item glass" data-reveal>
+        <span class="t-dot"></span>
+        <span class="t-num">TERM 1 · PART 1</span>
+        <h3>Building the Fundamentals</h3>
+        <p>Core concepts are introduced slowly and clearly, with weekly checks to confirm real understanding before moving forward.</p>
+      </div>
+      <div class="t-item glass" data-reveal style="--d:100ms">
+        <span class="t-dot"></span>
+        <span class="t-num">TERM 1 · PART 2</span>
+        <h3>Consolidation & Review</h3>
+        <p>Structured revision sessions close out gaps ahead of first-term assessments, with detailed feedback sent to parents.</p>
+      </div>
+      <div class="t-item glass" data-reveal>
+        <span class="t-dot"></span>
+        <span class="t-num">TERM 2 · PART 1</span>
+        <h3>Applied Science & Problem Solving</h3>
+        <p>Students move from theory to application — solving real exam-style questions with guided, hands-on practice.</p>
+      </div>
+      <div class="t-item glass" data-reveal style="--d:100ms">
+        <span class="t-dot"></span>
+        <span class="t-num">TERM 2 · PART 2</span>
+        <h3>Final Mastery & Exam Confidence</h3>
+        <p>Intensive review, timed practice, and one-on-one guidance to make sure every student walks into exams prepared and calm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <div class="eyebrow" style="justify-content:center;">What Parents Say</div>
+      <h2>Real Progress, In Their Own Words</h2>
+    </div>
+    <div class="tm-scroll">
+      <div class="tm-card glass" data-reveal>
+        <div class="stars">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+        </div>
+        <p>"My son used to dread science homework. Within a few weeks of joining, he started explaining chapters to me at home. That's when I knew this was working."</p>
+        <div class="tm-who"><strong>Mona Farid</strong>Mother of a 6th Primary student</div>
+      </div>
+      <div class="tm-card glass" data-reveal style="--d:80ms">
+        <div class="stars">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+        </div>
+        <p>"What I appreciate most is the honesty. I always get a clear picture of where my daughter actually stands, not just reassurance."</p>
+        <div class="tm-who"><strong>Ahmed Ragab</strong>Father of a 2nd Preparatory student</div>
+      </div>
+      <div class="tm-card glass" data-reveal style="--d:160ms">
+        <div class="stars">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.5 6.2L10 14.9l-5.7 3.1 1.5-6.2L1 7.5l6.4-.6z"/></svg>
+        </div>
+        <p>"The revision schedule alone was worth it. My daughter walked into her final exam calm instead of panicked for the first time."</p>
+        <div class="tm-who"><strong>Sara Youssef</strong>Mother of a 3rd Preparatory student</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ URGENCY ============ -->
+<section class="section urgency" id="urgency">
+  <div class="container">
+    <div class="urgency-box" data-reveal>
+      <svg class="helix-wrap" viewBox="0 0 100 300" aria-hidden="true">
+        <path d="M20 0 C60 40 -20 80 20 120 C60 160 -20 200 20 240 C60 280 -20 300 20 300" fill="none" stroke="#d4a24c" stroke-width="1.5"/>
+        <path d="M80 0 C40 40 120 80 80 120 C40 160 120 200 80 240 C40 280 120 300 80 300" fill="none" stroke="#8b5fbf" stroke-width="1.5"/>
+      </svg>
+      <h2>Seats Are Limited in Every Group</h2>
+      <p>Small group sizes are kept on purpose, so every student gets real attention. Groups are booked in the order requests come in.</p>
+      <a class="btn btn-primary" href="https://wa.me/201013100806" target="_blank" rel="noopener">Reserve a Seat Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta" id="book">
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;" data-reveal>New Academic Year Enrollment</div>
+    <h2 data-reveal style="--d:80ms">Reserve Your Child's Spot for the New Academic Year</h2>
+    <p class="hero-sub" data-reveal style="--d:160ms">One message is all it takes to secure a place and get every question about grades, groups, and timing answered directly.</p>
+    <div class="hero-actions" data-reveal style="--d:240ms">
+      <a class="btn btn-primary" href="https://wa.me/201013100806" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.13c-.24.68-1.4 1.32-1.94 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.15-4.88-4.34-.14-.19-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.29.36-.42.48-.14.13-.28.28-.12.55.16.28.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.21 1.36.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.19-.28.37-.23.62-.14.26.09 1.64.77 1.92.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+        Message on WhatsApp
+      </a>
+      <a class="btn btn-outline" href="tel:+201013100806">Call Now</a>
+    </div>
+    <p class="phone-line" data-reveal style="--d:300ms">Or call directly: <a href="tel:+201013100806">010 1310 0806</a></p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-brand">Elzanaty Science Academy</div>
+    <div class="footer-tag">Science tuition, taught with clarity — 4th Primary to 3rd Preparatory</div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#grades">Grades</a>
+      <a href="#program">Programme</a>
+      <a href="https://wa.me/201013100806" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="credit">Designed by Toky Digital Hub</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('[data-reveal]');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('in-view'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>
